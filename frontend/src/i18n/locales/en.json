@@ -1,0 +1,63 @@
+{
+  "app": {
+    "name": "BHOOMI-SHIELD",
+    "tagline": "Geospatial Intelligence for Disaster Claim Reconstruction",
+    "mockBadge": "Synthetic Demo Data",
+    "liveBadge": "Live API"
+  },
+  "disclaimer": {
+    "short": "Decision-support only — does not establish legal ownership, eligibility, or approve claims.",
+    "full": "BHOOMI-SHIELD is strictly a decision-support system. It reconstructs supporting evidence, highlights missing documents, and discloses uncertainty. Legal ownership verification, compensation eligibility, and final decisions remain solely with authorized government officials."
+  },
+  "nav": {
+    "home": "Home",
+    "farmerPortal": "Farmer Portal",
+    "newClaim": "Register Claim",
+    "witnessPortal": "Witness & Official",
+    "officerDashboard": "Officer Dashboard",
+    "verify": "QR Verify",
+    "methodology": "Methodology",
+    "login": "Sign In",
+    "logout": "Sign Out",
+    "switchRole": "Switch Role"
+  },
+  "roles": {
+    "farmer": "Farmer",
+    "witness": "Neighbour Witness",
+    "official": "Village Official",
+    "officer": "Government Officer"
+  },
+  "status": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "under_review": "Under Review",
+    "needs_evidence": "More Evidence Requested",
+    "forwarded_for_decision": "Forwarded for Official Decision"
+  },
+  "disaster": {
+    "flood": "Flood",
+    "fire": "Fire"
+  },
+  "score": {
+    "title": "Evidence Completeness",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "confidence": "Confidence"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading...",
+    "search": "Search",
+    "view": "View",
+    "openDashboard": "Open Dashboard",
+    "getStarted": "Get Started",
+    "comingNextPhase": "Full interactive view is scheduled in the next build phase."
+  }
+}

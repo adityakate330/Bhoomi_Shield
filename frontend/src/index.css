@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest: #14532d;
+    --color-soil: #7f4f24;
+    --color-satellite: #0b1b2b;
+    --color-wheat: #f5e9c8;
+    --color-surface: #ffffff;
+    --color-canvas: #faf6f1;
+    --color-border: #e3cdb1;
+  }
+
+  .dark {
+    --color-surface: #0f2134;
+    --color-canvas: #06101a;
+    --color-border: #1e3a57;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background-color: var(--color-canvas);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Sora', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  /* Accessible high-contrast keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #22c55e;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle topographic contour pattern for landing/login/hero headers */
+  .bg-topo {
+    background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2314532d' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M-20 40 C40 10, 90 90, 160 60 C230 30, 270 100, 340 50'/%3E%3Cpath d='M-20 80 C50 45, 110 120, 175 88 C240 56, 280 130, 340 85'/%3E%3Cpath d='M-20 120 C60 80, 130 150, 190 118 C250 86, 285 160, 340 120'/%3E%3Cpath d='M-20 175 C50 140, 120 205, 185 170 C250 135, 290 210, 340 165'/%3E%3Cpath d='M-20 225 C45 190, 115 260, 180 225 C245 190, 285 260, 340 215'/%3E%3Cpath d='M-20 275 C60 245, 125 305, 195 270 C265 235, 295 305, 340 265'/%3E%3Cellipse cx='120' cy='140' rx='55' ry='28'/%3E%3Cellipse cx='120' cy='140' rx='32' ry='15'/%3E%3Cellipse cx='250' cy='230' rx='46' ry='24'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 320px 320px;
+  }
+
+  .dark .bg-topo {
+    background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2386efac' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M-20 40 C40 10, 90 90, 160 60 C230 30, 270 100, 340 50'/%3E%3Cpath d='M-20 80 C50 45, 110 120, 175 88 C240 56, 280 130, 340 85'/%3E%3Cpath d='M-20 120 C60 80, 130 150, 190 118 C250 86, 285 160, 340 120'/%3E%3Cpath d='M-20 175 C50 140, 120 205, 185 170 C250 135, 290 210, 340 165'/%3E%3Cpath d='M-20 225 C45 190, 115 260, 180 225 C245 190, 285 260, 340 215'/%3E%3Cpath d='M-20 275 C60 245, 125 305, 195 270 C265 235, 295 305, 340 265'/%3E%3Cellipse cx='120' cy='140' rx='55' ry='28'/%3E%3Cellipse cx='120' cy='140' rx='32' ry='15'/%3E%3Cellipse cx='250' cy='230' rx='46' ry='24'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Subtle satellite coordinate grid */
+  .bg-sat-grid {
+    background-image:
+      linear-gradient(to right, rgba(245, 233, 200, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 233, 200, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  /* Glassmorphism surface for overlays & map panels */
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/60 shadow-glass dark:bg-satellite-900/75 dark:border-satellite-700/60;
+  }
+
+  .glass-dark {
+    @apply bg-satellite-900/80 backdrop-blur-md border border-satellite-700/70 text-slate-100 shadow-glass;
+  }
+
+  /* Earth card baseline */
+  .earth-card {
+    @apply bg-white rounded-2xl border border-soil-200/70 shadow-earth-sm dark:bg-satellite-900 dark:border-satellite-800;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 83, 45, 0.25);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(131, 171, 214, 0.25);
+}
+
+/* Ensure Leaflet map containers respect rounded corners and z-index layering */
+.leaflet-container {
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif !important;
+  z-index: 1;
+}
